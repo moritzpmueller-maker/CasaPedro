@@ -19,10 +19,10 @@
      - Versionsnummern (?v=...) an CSS, JS und Bilder, damit sie lange
        gecacht werden dürfen (siehe .htaccess)
 
-   ACHTUNG: Überschreibt index.html und style.css. Nur im Deploy-Workflow
-   oder in einer Kopie ausführen, nie im Arbeitsverzeichnis committen.
+   ACHTUNG: Überschreibt index.html und style.css. Läuft nur im Deploy-Workflow
+   (GITHUB_ACTIONS) oder lokal in einer Kopie mit --erlaubt.
 
-   Aufruf:  node tools/build-pages.js [verzeichnis]
+   Aufruf:  node tools/build-pages.js [verzeichnis] [--erlaubt]
    ────────────────────────────────────────────────────────────────────────── */
 'use strict';
 
@@ -30,7 +30,17 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const root = path.resolve(process.argv[2] || process.cwd());
+const args = process.argv.slice(2);
+const root = path.resolve(args.find(a => !a.startsWith('--')) || process.cwd());
+
+// Schutz: Das Skript überschreibt index.html und style.css. Lokal im Repo
+// ausgeführt und committet, würde danach jeder Deploy abbrechen.
+// Lokal nur in einer Kopie und mit --erlaubt starten.
+if (!process.env.GITHUB_ACTIONS && !args.includes('--erlaubt')) {
+  console.error('Nur für den Deploy-Workflow. Lokal: Repo kopieren und in der Kopie\n' +
+    '  node tools/render-menu.js && node tools/build-pages.js --erlaubt\nausführen.');
+  process.exit(1);
+}
 const SITE = 'https://casa-pedro.de';
 const BUILT = '<!--BUILT by tools/build-pages.js-->';
 
@@ -204,11 +214,15 @@ function tageAus(text) {
   }
   return ergebnis.length ? ergebnis : null;
 }
+// Alle Zeitspannen einer Zeile, z. B. "12:00 – 14:30 & 17:00 – 22:00" -> 2 Spannen.
+// Steht außer den Spannen noch Text mit Ziffern drin, lieber gar nichts ausgeben.
 function zeitenAus(text) {
-  const m = String(text).match(/(\d{1,2})[:.](\d{2})\s*(?:-|–|—|bis)\s*(\d{1,2})[:.](\d{2})/);
-  if (!m) return null;
+  const t = String(text);
+  const re = /(\d{1,2})[:.](\d{2})\s*(?:-|–|—|bis)\s*(\d{1,2})[:.](\d{2})/g;
   const zwei = n => String(n).padStart(2, '0');
-  return { opens: zwei(m[1]) + ':' + m[2], closes: zwei(m[3]) + ':' + m[4] };
+  const spannen = [...t.matchAll(re)].map(m => ({ opens: zwei(m[1]) + ':' + m[2], closes: zwei(m[3]) + ':' + m[4] }));
+  if (!spannen.length || /\d/.test(t.replace(re, ''))) return null;
+  return spannen;
 }
 
 function oeffnungszeitenSchema() {
@@ -221,7 +235,9 @@ function oeffnungszeitenSchema() {
       warnung(`Öffnungszeit "${z.tage}: ${z.uhrzeit}" nicht lesbar, JSON-LD ohne Öffnungszeiten.`);
       return null;
     }
-    spec.push({ '@type': 'OpeningHoursSpecification', dayOfWeek: tage, opens: zeiten.opens, closes: zeiten.closes });
+    for (const z of zeiten) {
+      spec.push({ '@type': 'OpeningHoursSpecification', dayOfWeek: tage, opens: z.opens, closes: z.closes });
+    }
   }
   return spec.length ? spec : null;
 }
@@ -331,6 +347,11 @@ function baue(seite) {
   } else {
     s = entferne(s, 'SUBNAV-FIXED');
     s = s.replace(/\s*<script src="\/menu-render\.js[^"]*"><\/script>/, '');
+  }
+
+  // Aktive Seite in der Navigation markieren
+  if (seite.pfad) {
+    s = s.replace(`<a href="/${seite.pfad}"`, `<a href="/${seite.pfad}" aria-current="page"`);
   }
 
   // Kopf
