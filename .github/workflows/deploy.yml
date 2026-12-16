@@ -20,6 +20,9 @@ jobs:
       - name: Speisekarte in index.html rendern
         run: node tools/render-menu.js
 
+      - name: Unterseiten bauen (Speisekarte, Catering, Kontakt, Impressum, Datenschutz)
+        run: node tools/build-pages.js
+
       - name: Per FTPS hochladen
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:

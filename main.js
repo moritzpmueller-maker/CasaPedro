@@ -1,32 +1,6 @@
-    // Disable browser scroll restoration so refresh always lands at top
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
-    window.addEventListener('load', function() {
-      window.scrollTo(0, 0);
-    });
-
-    function goTo(page, anchor) {
-      closeNavMenu();
-      document.querySelectorAll('.page').forEach(function(p) {
-        p.style.display = 'none';
-      });
-      var el = document.getElementById('page-' + page);
-      if (el) el.style.display = 'block';
-      var subnav = document.getElementById('menu-subnav-fixed');
-      if (subnav) subnav.style.display = (page === 'speisekarte' && window.innerWidth > 1100) ? 'flex' : 'none';
-      // Wait for reflow after display:block before resetting scroll
-      requestAnimationFrame(function() {
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
-        if (anchor) {
-          setTimeout(function() {
-            var target = document.querySelector(anchor);
-            if (target) target.scrollIntoView({ behavior: 'smooth' });
-          }, 80);
-        }
-      });
-    }
+    // Jede Seite ist eine eigene URL (/, /speisekarte/, /catering/, /kontakt/,
+    // /impressum/, /datenschutz/), erzeugt beim Deploy von tools/build-pages.js.
+    // Navigation läuft über normale Links, kein JavaScript nötig.
 
     // ── Mobile nav ──────────────────────────────────────────
     function toggleNav() {
@@ -38,6 +12,11 @@
       document.querySelector('nav').classList.remove('nav-open');
       document.documentElement.classList.remove('nav-is-open');
     }
+    // Mobiles Menü schließen, wenn ein Link angetippt wird (wichtig bei
+    // Sprungmarken auf derselben Seite, z. B. /#geschichte auf der Startseite)
+    document.querySelectorAll('nav a').forEach(function(a) {
+      a.addEventListener('click', closeNavMenu);
+    });
 
     // ── Speisekarte sub-nav ─────────────────────────────────────
     function menuNavClick(id) {
@@ -83,28 +62,13 @@
       }
       window.startScrollspy = startScrollspy;
 
-      function stopScrollspy() {
-        observer.disconnect();
-        document.querySelectorAll('.menu-subnav-link').forEach(function(a) {
-          a.classList.remove('is-active');
-        });
-      }
-
-      // Hook into goTo to start/stop based on active page
-      var origGoTo = window.goTo;
-      window.goTo = function(page, anchor) {
-        origGoTo(page, anchor);
-        if (page === 'speisekarte') {
-          setTimeout(startScrollspy, 100);
-        } else {
-          stopScrollspy();
-        }
-      };
+      // Nur auf der Speisekarten-Seite aktiv
+      if (document.getElementById('page-speisekarte')) startScrollspy();
     })();
 
     // ── Content-Loader (content.json) ───────────────────────────────────────
     function loadContent() {
-      fetch('content.json')
+      fetch('/content.json')
         .then(function(res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
@@ -222,8 +186,7 @@
         sep.insertAdjacentHTML('afterend', window.CasaPedroMenu.buildSubnav(sections));
       }
 
-      if (document.getElementById('page-speisekarte').style.display === 'block' &&
-          typeof window.startScrollspy === 'function') {
+      if (typeof window.startScrollspy === 'function') {
         window.startScrollspy();
       }
     }
@@ -237,7 +200,7 @@
         var btn = form.querySelector('button[type="submit"]');
         if (btn) btn.disabled = true;
         var body = new URLSearchParams(new FormData(form)).toString();
-        fetch('send.php', {
+        fetch('/send.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: body
