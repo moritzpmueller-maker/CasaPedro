@@ -5,6 +5,11 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# Nie zwei Deploys gleichzeitig (z. B. zwei schnelle CMS-Änderungen)
+concurrency:
+  group: deploy-host-europe
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -20,7 +25,31 @@ jobs:
       - name: Speisekarte in index.html rendern
         run: node tools/render-menu.js
 
-      - name: Per FTPS hochladen
+      - name: Unterseiten bauen (Speisekarte, Catering, Kontakt, Impressum, Datenschutz)
+        run: node tools/build-pages.js
+
+      # Zwei Durchläufe: erst CSS, JS und Bilder, dann die HTML-Seiten.
+      # Sonst kann eine neue Seite online sein, die auf style.css?v=NEU zeigt,
+      # während noch die alte style.css auf dem Server liegt. Der Browser würde
+      # die alte Datei dann unter der neuen URL ein Jahr lang cachen.
+      - name: Per FTPS hochladen (1/2, alles außer HTML)
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            tools/**
+            netlify.toml
+            README.md
+            **/*.html
+
+      - name: Per FTPS hochladen (2/2, HTML-Seiten)
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}

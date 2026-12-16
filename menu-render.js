@@ -91,8 +91,8 @@
     if (sec.titel_es) parts.push('<span class="lang-es">' + esc(sec.titel_es) + '</span>');
     if (sec.titel_de) parts.push('<span class="lang-de">' + esc(sec.titel_de) + '</span>');
     if (sec.titel_en) parts.push('<span class="lang-en">' + esc(sec.titel_en) + '</span>');
-    return '<h3 class="menu-section-title">' +
-      parts.join('<span class="lang-sep">·</span>') + '</h3>';
+    return '<h2 class="menu-section-title">' +
+      parts.join('<span class="lang-sep">·</span>') + '</h2>';
   }
 
   function renderSection(sec) {

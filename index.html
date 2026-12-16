@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Casa Pedro – Spanisches Restaurant Solingen</title>
 
-  <!-- SEO ─────────────────────────────────────────────────────────────────
-       Bitte alle drei "IHRE-DOMAIN.de"-Stellen durch die echte Domain
-       ersetzen, sobald diese feststeht (z. B. casa-pedro.de).
-  ───────────────────────────────────────────────────────────────────────── -->
+  <!-- SEO: Titel, Beschreibung, canonical und og/twitter werden beim Deploy
+       pro Unterseite ersetzt (tools/build-pages.js). -->
   <meta name="description" content="Casa Pedro – Authentisches spanisches Restaurant in Solingen-Gräfrath seit 1999. Frische Tapas, Paella und Fischspezialitäten. Catering, Feiern & Reservierungen.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://casa-pedro.de/">
@@ -31,38 +29,47 @@
   <meta name="twitter:description" content="Authentisches spanisches Restaurant in Solingen-Gräfrath seit 1999. Frische Tapas, Paella und Fischspezialitäten.">
   <meta name="twitter:image"       content="https://casa-pedro.de/images/hero.jpg">
 
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
   <!-- Fonts are now loaded locally from /fonts/ -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
+  <!--HEAD-EXTRA-->
 </head>
 
 <body>
 
 <!-- ── NAVIGATION ──────────────────────────────────────── -->
   <nav aria-label="Hauptnavigation">
-    <a href="javascript:void(0)" class="nav-logo" onclick="goTo('home');return false;"><img src="images/logo.png" alt="Casa Pedro Logo"><span class="nav-brand">Casa Pedro</span></a>
+    <a href="/" class="nav-logo"><img src="/images/logo.png" alt="Casa Pedro Logo" width="120" height="128"><span class="nav-brand">Casa Pedro</span></a>
     <button class="nav-burger" aria-label="Menü öffnen" onclick="toggleNav()">
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links">
-      <li><a href="javascript:void(0)" onclick="goTo('home','#geschichte');return false;">Restaurant</a></li>
-      <li><a href="javascript:void(0)" onclick="goTo('speisekarte');return false;">Speisekarte</a></li>
-      <li><a href="javascript:void(0)" onclick="goTo('catering');return false;">Catering &amp; Events</a></li>
-      <li><a href="javascript:void(0)" onclick="goTo('home','#kontakt');return false;" class="nav-cta">Kontakt</a></li>
+      <li><a href="/#geschichte">Restaurant</a></li>
+      <li><a href="/speisekarte/">Speisekarte</a></li>
+      <li><a href="/catering/">Catering &amp; Events</a></li>
+      <li><a href="/kontakt/" class="nav-cta">Kontakt</a></li>
     </ul>
   </nav>
 <div class="nav-overlay" onclick="closeNavMenu()"></div>
 
-<div id="menu-subnav-fixed" class="menu-subnav" role="navigation" aria-label="Speisekarten-Navigation" style="display:none">
+<!--SUBNAV-FIXED-START-->
+<div id="menu-subnav-fixed" class="menu-subnav" role="navigation" aria-label="Speisekarten-Navigation">
   <span class="menu-subnav-header">Speisen</span>
   <div class="menu-subnav-sep"></div>
   <!--SUBNAV-START-->
   <!--SUBNAV-END-->
   </div>
+<!--SUBNAV-FIXED-END-->
 
 
   
 
   <!-- ── HOME PAGE ────────────────────────────────────────── -->
+  <!--PAGE:home-START-->
   <div id="page-home" class="page">
 
   <!-- ── EVENT-BANNER (gesteuert via content.json → event_banner) ─────── -->
@@ -88,8 +95,8 @@
         und den frischesten Zutaten – mitten im Bergischen Land.
       </p>
       <div class="hero-actions">
-        <a href="javascript:void(0)" onclick="goTo('home','#reservierung-form');return false;" class="btn-primary">Tisch reservieren</a>
-        <a href="javascript:void(0)" onclick="goTo('speisekarte');return false;" class="btn-ghost">
+        <a href="#reservierung" class="btn-primary">Tisch reservieren</a>
+        <a href="/speisekarte/" class="btn-ghost">
           Unsere Speisekarte
           <span class="btn-ghost-arrow" aria-hidden="true">→</span>
         </a>
@@ -102,7 +109,7 @@
   <!-- ── BANNER STRIP ─────────────────────────────────────── -->
   <div class="banner-strip" role="complementary" aria-label="Kurzinfos">
     <span>📍 <strong>Gräfrath, Solingen</strong></span>
-    <span id="topbar-oez">🕐 Mo–Sa <strong>17:00 – 23:00</strong> · So <strong>12:00 – 21:00</strong></span>
+    <span id="topbar-oez">🕐 Mo - Sa <strong>17:00 – 23:30</strong> · So <strong>16:00 – 21:00</strong></span>
     <span>🍷 <strong>Catering</strong> auf Anfrage</span>
     <span>☎ <a href="tel:+49212590023" style="color: var(--amber); text-decoration: none;"><strong>Jetzt anrufen</strong></a></span>
   </div>
@@ -115,7 +122,7 @@
 
         <!-- Bild links -->
         <div class="geschichte-img-wrap">
-          <img src="images/foto-geschichte.jpg" alt="Casa Pedro – Chef vor dem Restaurant" class="geschichte-img" width="600" height="520">
+          <img src="/images/foto-geschichte.jpg" alt="Casa Pedro – Chef vor dem Restaurant" class="geschichte-img" width="600" height="520" loading="lazy">
         </div>
 
         <!-- Text rechts -->
@@ -177,8 +184,8 @@
       </div>
 
       <div class="google-rating-wrap">
-        <a href="https://www.google.com/travel/search?gsas=1&ts=EggKAggDCgIIAxocEhoSFAoHCOoPEAUYDxIHCOoPEAUYEBgBMgIQAA&qs=MhNDZ29JdU82b2k0N0xoclV3RUFFOAI&ap=ugEHcmV2aWV3cw&ictx=111&biw=1440&bih=778&hl=de-DE&ved=0CAAQ5JsGahcKEwjw15ijl7uUAxUAAAAAHQAAAAAQBA" target="_blank" rel="noopener" class="google-rating" aria-label="Casa Pedro auf Google Maps – Bewertung ansehen">
-          <img src="images/icon-google.png" alt="Google Maps" class="google-rating-logo">
+        <a href="https://www.google.com/travel/search?gsas=1&ts=EggKAggDCgIIAxocEhoSFAoHCOoPEAUYDxIHCOoPEAUYEBgBMgIQAA&qs=MhNDZ29JdU82b2k0N0xoclV3RUFFOAI&ap=ugEHcmV2aWV3cw&ictx=111&biw=1440&bih=778&hl=de-DE&ved=0CAAQ5JsGahcKEwjw15ijl7uUAxUAAAAAHQAAAAAQBA" target="_blank" rel="noopener" class="google-rating">
+          <img src="/images/icon-google.png" alt="Google" class="google-rating-logo" width="187" height="168" loading="lazy">
           <div class="google-rating-divider" aria-hidden="true"></div>
           <div class="google-rating-right">
             <span class="google-rating-score">4,6</span>
@@ -281,6 +288,7 @@
 
 
   <!-- ── KONTAKT & ÖFFNUNGSZEITEN ──────────────────────────── -->
+  <!--KONTAKT-START-->
   <section id="kontakt" aria-labelledby="kontakt-title">
     <div class="kontakt-inner">
 
@@ -331,7 +339,7 @@
           </div>
 
           <div class="kontakt-item">
-            <div class="kontakt-item-icon kontakt-item-icon--social" aria-hidden="true"><img src="images/icon-facebook.png" alt="Facebook"></div>
+            <div class="kontakt-item-icon kontakt-item-icon--social" aria-hidden="true"><img src="/images/icon-facebook.png" alt="Facebook" width="128" height="128" loading="lazy"></div>
             <div>
               <p class="kontakt-item-label">Facebook</p>
               <p class="kontakt-item-value"><a href="https://www.facebook.com/p/Casa-Pedro-100054356809630/" target="_blank" rel="noopener">Casa Pedro</a></p>
@@ -350,12 +358,12 @@
 
           <div id="oez-rows">
             <div class="oez-row">
-              <span class="oez-day">Montag – Samstag</span>
-              <span class="oez-time">17:00 – 23:00</span>
+              <span class="oez-day">Mo - Sa</span>
+              <span class="oez-time">17:00 – 23:30</span>
             </div>
             <div class="oez-row">
-              <span class="oez-day">Sonntag</span>
-              <span class="oez-time">12:00 – 21:00</span>
+              <span class="oez-day">So</span>
+              <span class="oez-time">16:00 – 21:00</span>
             </div>
           </div>
 
@@ -363,7 +371,7 @@
         </div>
 
         <!-- Spalte 3: Reservierung -->
-        <div class="kontakt-block-reservierung" role="complementary" aria-label="Tischreservierung">
+        <div class="kontakt-block-reservierung" id="reservierung" role="complementary" aria-label="Tischreservierung">
           <span class="reservierung-eyebrow">Tisch reservieren</span>
           <p class="reservierung-title">Ihren Abend bei uns planen</p>
           <div class="reservierung-divider" aria-hidden="true"></div>
@@ -447,20 +455,21 @@
       </div>
     </div>
   </section>
+  <!--KONTAKT-END-->
 
-
-  
   </div>
+  <!--PAGE:home-END-->
 
   <!-- ── SPEISEKARTE PAGE ─────────────────────────────────── -->
+  <!--PAGE:speisekarte-START-->
     <div id="page-speisekarte" class="page">
 
   <div class="speisekarte-inner">
 
     <div class="speisekarte-page-header">
-      <img src="images/watermark.png" alt="Casa Pedro" class="page-logo">
+      <img src="/images/watermark.png" alt="Casa Pedro" class="page-logo">
       <span class="section-label">Unsere Küche</span>
-      <h2 class="section-title">Speisekarte</h2>
+      <h1 class="section-title">Speisekarte</h1>
       <div class="ornament" aria-hidden="true"><div class="ornament-diamond"></div></div>
       <p class="speisekarte-vat">Alle Preise inkl. ges. MwSt. · All prices inclusive of VAT</p>
     </div>
@@ -468,11 +477,11 @@
     <!-- ── SPECIALS (gesteuert via content.json → specials) ─────────────── -->
     <div id="specials-section" style="display:none" aria-label="Tagesspecials">
       <div class="menu-section specials-menu-section">
-        <h3 class="menu-section-title">
+        <h2 class="menu-section-title">
           <span class="lang-es">Specials de hoy</span>
           <span class="lang-sep">·</span>
           <span class="lang-de">Tagesspecials</span>
-        </h3>
+        </h2>
         <div id="specials-grid"></div>
       </div>
       <div class="menu-section-sep" aria-hidden="true"><div class="menu-section-sep-diamond"></div></div>
@@ -527,7 +536,10 @@
   </div>
 
 
+  <!--PAGE:speisekarte-END-->
+
   <!-- ── CATERING PAGE ───────────────────────────────────── -->
+  <!--PAGE:catering-START-->
   <div id="page-catering" class="page">
 
   <!-- ── 1. Catering & Events ──────────────────────────── -->
@@ -536,7 +548,7 @@
 
       <!-- Page header with watermark logo -->
       <header class="catering-page-header">
-        <img src="images/watermark.png" alt="" class="page-logo" aria-hidden="true">
+        <div class="page-logo" aria-hidden="true"></div>
         <span class="section-label">Außer Haus</span>
         <h1 class="section-title" id="catering-title">Catering &amp; Events</h1>
         <div class="ornament" aria-hidden="true"><div class="ornament-diamond"></div></div>
@@ -544,7 +556,7 @@
 
       <!-- Banner image placeholder -->
       <div class="catering-banner-frame">
-        <img src="images/foto-catering-banner.jpg" alt="La Casita Catering am Marktplatz Gräfrath">
+        <img src="/images/foto-catering-banner.jpg" srcset="/images/foto-catering-banner-1000.jpg 1000w, /images/foto-catering-banner.jpg 1600w" sizes="(max-width: 1200px) 100vw, 1200px" fetchpriority="high" alt="La Casita Catering am Marktplatz Gräfrath">
       </div>
 
       <!-- Text + photo mosaic -->
@@ -559,18 +571,18 @@
             <li>Spanische Showelemente: Live-Paella, Tapas-Buffet</li>
             <li>Persönliche Beratung und Kostproben auf Anfrage</li>
           </ul>
-          <a href="javascript:void(0)" onclick="goTo('home','#kontakt');return false;" class="catering-cta">Angebot anfragen</a>
+          <a href="/kontakt/" class="catering-cta">Angebot anfragen</a>
         </div>
 
         <div class="catering-photo-col" aria-hidden="true">
           <div class="catering-photo-frame catering-pf-1">
-            <img src="images/foto-catering-1.jpg" alt="Catering Buffet">
+            <img loading="lazy" src="/images/foto-catering-1.jpg" alt="Catering Buffet">
           </div>
           <div class="catering-photo-frame catering-pf-2">
-            <img src="images/foto-catering-2.jpg" alt="Meeresfrüchte">
+            <img loading="lazy" src="/images/foto-catering-2.jpg" alt="Meeresfrüchte">
           </div>
           <div class="catering-photo-frame catering-pf-4">
-            <img src="images/foto-catering-3.jpg" alt="La Casita Bar">
+            <img loading="lazy" src="/images/foto-catering-3.jpg" alt="La Casita Bar">
           </div>
         </div>
       </div>
@@ -584,7 +596,7 @@
 
       <div class="casita-photo-wrap">
         <div class="casita-photo-frame">
-          <img src="images/foto-casita.jpg" alt="La Casita Catering Truck">
+          <img loading="lazy" src="/images/foto-casita.jpg" alt="La Casita Catering Truck">
         </div>
       </div>
 
@@ -612,10 +624,10 @@
 
       <div class="feiern-photo-col" aria-hidden="true">
         <div class="feiern-photo-frame feiern-pf-1">
-          <img src="images/foto-feiern-1.jpg" alt="Service im Restaurant Casa Pedro">
+          <img loading="lazy" src="/images/foto-feiern-1.jpg" alt="Service im Restaurant Casa Pedro">
         </div>
         <div class="feiern-photo-frame feiern-pf-2">
-          <img src="images/foto-feiern-2.jpg" alt="Festlich gedeckter Saal im Casa Pedro">
+          <img loading="lazy" src="/images/foto-feiern-2.jpg" alt="Festlich gedeckter Saal im Casa Pedro">
         </div>
       </div>
 
@@ -640,7 +652,7 @@
             <span class="feiern-cap-label">Anlässe</span>
           </div>
         </div>
-        <a href="javascript:void(0)" onclick="goTo('home','#kontakt');return false;" class="catering-cta" style="margin-top:2rem;">Tisch reservieren</a>
+        <a href="/kontakt/#reservierung" class="catering-cta" style="margin-top:2rem;">Tisch reservieren</a>
       </div>
 
     </div>
@@ -648,15 +660,18 @@
 
   </div>
 
+  <!--PAGE:catering-END-->
+
   <!-- ── IMPRESSUM PAGE ──────────────────────────────────────── -->
+  <!--PAGE:impressum-START-->
   <div id="page-impressum" class="page">
     <div class="legal-page">
       <span class="section-label">Rechtliches</span>
       <h1 class="section-title">Impressum</h1>
       <div class="legal-layout">
-        <main class="legal-content">
+        <div class="legal-content">
           <div class="legal-block">
-            <h3>Angaben gemäß § 5 DDG</h3>
+            <h2>Angaben gemäß § 5 DDG</h2>
             <address>
               Pedro Hernandez<br>
               Casa Pedro<br>
@@ -666,7 +681,7 @@
           </div>
 
           <div class="legal-block">
-            <h3>Kontakt</h3>
+            <h2>Kontakt</h2>
             <table class="legal-table">
               <tr>
                 <td>Telefon</td>
@@ -680,28 +695,28 @@
           </div>
 
           <div class="legal-block">
-            <h3>Verantwortlich für den Inhalt</h3>
+            <h2>Verantwortlich für den Inhalt</h2>
             <p>Pedro Hernandez<br>In der Freiheit 42 · 42653 Solingen</p>
           </div>
 
           <div class="legal-block">
-            <h3>Haftungsausschluss</h3>
+            <h2>Haftungsausschluss</h2>
             <p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
           </div>
-        </main>
+        </div>
       <aside class="legal-sidebar">
         <div class="legal-sidebar-card">
-          <h4>Casa Pedro</h4>
+          <h2>Casa Pedro</h2>
           <p class="sidebar-address">In der Freiheit 42 · 42653 Solingen</p>
 
-          <h5>Öffnungszeiten</h5>
+          <h3>Öffnungszeiten</h3>
           <table id="legal-oez-impressum" class="legal-oez-table">
-            <tr><td>Montag – Samstag</td><td>17:00 – 23:00</td></tr>
-            <tr><td>Sonntag</td><td>12:00 – 21:00</td></tr>
+            <tr><td>Mo - Sa</td><td>17:00 – 23:30</td></tr>
+            <tr><td>So</td><td>16:00 – 21:00</td></tr>
           </table>
 
           <div class="legal-reservierung">
-            <h5>Reservierung</h5>
+            <h3>Reservierung</h3>
             <p style="font-size:0.88rem;color:var(--text-mid);">0212 590023</p>
             <a href="tel:+49212590023">Jetzt anrufen</a>
           </div>
@@ -711,15 +726,18 @@
     </div>
   </div>
 
+  <!--PAGE:impressum-END-->
+
   <!-- ── DATENSCHUTZ PAGE ─────────────────────────────────────── -->
+  <!--PAGE:datenschutz-START-->
   <div id="page-datenschutz" class="page">
     <div class="legal-page">
       <span class="section-label">Rechtliches</span>
       <h1 class="section-title">Datenschutzerklärung</h1>
       <div class="legal-layout">
-        <main class="legal-content">
+        <div class="legal-content">
           <div class="legal-block">
-            <h3>Verantwortlicher</h3>
+            <h2>Verantwortlicher</h2>
             <address>
               Pedro Hernandez<br>
               Casa Pedro<br>
@@ -731,7 +749,7 @@
           </div>
 
           <div class="legal-block">
-            <h3>Allgemeines</h3>
+            <h2>Allgemeines</h2>
             <p>Die Nutzung unserer Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich. Soweit auf unseren Seiten personenbezogene Daten erhoben werden, erfolgt dies auf Basis der jeweils genannten Rechtsgrundlage. Eine Weitergabe an Dritte zu Werbezwecken findet nicht statt; die technische Verarbeitung durch unseren Hosting-Anbieter ist im Abschnitt „Hosting" beschrieben.</p>
             <p>Wir weisen darauf hin, dass die Datenübertragung im Internet Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.</p>
             <p>Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten durch Dritte zur Übersendung von nicht ausdrücklich angeforderter Werbung wird hiermit ausdrücklich widersprochen.</p>
@@ -739,17 +757,17 @@
           </div>
 
           <div class="legal-block">
-            <h3>Cookies</h3>
+            <h2>Cookies</h2>
             <p>Diese Webseite verwendet keine Cookies und erhebt keine personenbezogenen Daten über den Besuch hinaus. Es werden keine Tracking- oder Analysedienste eingesetzt.</p>
           </div>
 
           <div class="legal-block">
-            <h3>Hosting</h3>
+            <h2>Hosting</h2>
             <p>Diese Website wird gehostet bei der <strong>Host Europe GmbH</strong>, Hansestraße 111, 51149 Köln. Beim Aufruf der Website werden technische Zugriffsdaten (u.&nbsp;a. IP-Adresse, Browsertyp sowie Datum und Uhrzeit des Abrufs) in den Server-Logs gespeichert. Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses am sicheren und stabilen Betrieb der Website (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Mit der Host Europe GmbH besteht ein Vertrag zur Auftragsverarbeitung nach Art.&nbsp;28 DSGVO. Die Server befinden sich in Deutschland, eine Übermittlung in ein Drittland findet nicht statt.</p>
           </div>
 
           <div class="legal-block">
-            <h3>Reservierungsformular</h3>
+            <h2>Reservierungsformular</h2>
             <p>Auf unserer Website steht ein Online-Formular zur Anfrage einer Tischreservierung zur Verfügung. Bei Nutzung dieses Formulars werden folgende Daten erhoben:</p>
             <ul>
               <li>Name <em>(Pflichtfeld)</em></li>
@@ -766,7 +784,7 @@
           </div>
 
           <div class="legal-block">
-            <h3>Ihre Rechte</h3>
+            <h2>Ihre Rechte</h2>
             <p>Sie haben gegenüber uns folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:</p>
             <ul>
               <li><strong>Auskunftsrecht</strong> (Art.&nbsp;15 DSGVO)</li>
@@ -781,25 +799,25 @@
           </div>
 
           <div class="legal-block">
-            <h3>Kontakt bei Datenschutzfragen</h3>
+            <h2>Kontakt bei Datenschutzfragen</h2>
             <p>Pedro Hernandez · Casa Pedro<br>
             In der Freiheit 42 · 42653 Solingen<br>
             <a href="mailto:restaurant@casa-pedro.de">restaurant@casa-pedro.de</a></p>
           </div>
-        </main>
+        </div>
       <aside class="legal-sidebar">
         <div class="legal-sidebar-card">
-          <h4>Casa Pedro</h4>
+          <h2>Casa Pedro</h2>
           <p class="sidebar-address">In der Freiheit 42 · 42653 Solingen</p>
 
-          <h5>Öffnungszeiten</h5>
+          <h3>Öffnungszeiten</h3>
           <table id="legal-oez-datenschutz" class="legal-oez-table">
-            <tr><td>Montag – Samstag</td><td>17:00 – 23:00</td></tr>
-            <tr><td>Sonntag</td><td>12:00 – 21:00</td></tr>
+            <tr><td>Mo - Sa</td><td>17:00 – 23:30</td></tr>
+            <tr><td>So</td><td>16:00 – 21:00</td></tr>
           </table>
 
           <div class="legal-reservierung">
-            <h5>Reservierung</h5>
+            <h3>Reservierung</h3>
             <p style="font-size:0.88rem;color:var(--text-mid);">0212 590023</p>
             <a href="tel:+49212590023">Jetzt anrufen</a>
           </div>
@@ -809,21 +827,23 @@
     </div>
   </div>
 
+  <!--PAGE:datenschutz-END-->
+
 <!-- ── FOOTER ────────────────────────────────────────────── -->
   <footer>
     <p class="footer-logo">Casa <span>Pedro</span></p>
     <p>Spanisches Restaurant · Solingen · Seit 1999</p>
     <p>© 2026 Casa Pedro. Alle Rechte vorbehalten.</p>
     <ul class="footer-links">
-      <li><a href="javascript:void(0)" onclick="goTo('impressum');return false;">Impressum</a></li>
-      <li><a href="javascript:void(0)" onclick="goTo('datenschutz');return false;">Datenschutz</a></li>
-      <li><a href="javascript:void(0)" onclick="goTo('home','#kontakt');return false;">Kontakt</a></li>
+      <li><a href="/impressum/">Impressum</a></li>
+      <li><a href="/datenschutz/">Datenschutz</a></li>
+      <li><a href="/kontakt/">Kontakt</a></li>
     </ul>
   </footer>
 
 
-  <script src="menu-render.js"></script>
-  <script src="main.js"></script>
+  <script src="/menu-render.js"></script>
+  <script src="/main.js"></script>
 
 </body>
 </html>

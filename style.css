@@ -94,9 +94,10 @@
     [hidden] { display: none !important; }
 
     :root {
-      --terra:    #C4552A;
+      --terra:    #B54E27; /* vorher #C4552A, leicht dunkler für Kontrast 4.5:1 */
       --terra-dk: #9E3E1A;
-      --amber:    #D4900E;
+      --amber:    #D79921; /* vorher #D4900E, leicht heller für Kontrast auf Grün */
+      --amber-dk: #8A5E09; /* Ocker-Text auf hellem Grund */
       --cream:    #FAF6F0;
       --cream-dk: #F0E8DA;
       --green:    #1A3D2B;
@@ -771,11 +772,15 @@
       right: 0;
       top: calc(var(--section-py) + 2rem);
       height: 300px;
+      width: 282px;
+      background: url('images/watermark.png') center / contain no-repeat;
       opacity: 0.055;
       pointer-events: none;
       margin: 0;
       z-index: 0;
     }
+    .catering-page-header .section-label,
+    .legal-page .section-label { color: var(--amber-dk); }
     .catering-page-header .section-label,
     .catering-page-header .section-title,
     .catering-page-header .ornament {
@@ -1216,7 +1221,7 @@
       letter-spacing: 0.08em;
     }
     .google-rating-label {
-      color: rgba(250,246,240,0.4);
+      color: rgba(250,246,240,0.65);
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.14em;
@@ -1317,7 +1322,7 @@
     }
     .review-header-date {
       font-size: 0.7rem;
-      color: rgba(250,246,240,0.35);
+      color: rgba(250,246,240,0.65);
       letter-spacing: 0.07em;
     }
 
@@ -1344,7 +1349,7 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(250,246,240,0.28);
+      color: rgba(250,246,240,0.65);
       text-decoration: none;
       transition: color var(--transition);
       align-self: flex-end;
@@ -1373,13 +1378,13 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(250,246,240,0.35);
+      color: rgba(250,246,240,0.65);
     }
     .review-subscore-value {
       font-family: var(--ff-display);
       font-size: 1rem;
       font-weight: 600;
-      color: var(--amber);
+      color: #DFAC4A;
       line-height: 1;
     }
 
@@ -1415,6 +1420,7 @@
     }
 
     /* ─── KONTAKT ───────────────────────────────────────────── */
+    #kontakt .section-label { color: var(--amber-dk); }
     #kontakt {
       background: var(--cream-dk);
       padding: var(--section-py) var(--pad-x);
@@ -1446,7 +1452,7 @@
       border: 1px solid rgba(196,85,42,0.1);
     }
 
-    .kontakt-block-info h3 {
+    .kontakt-block-info :is(h2, h3) {
       font-family: var(--ff-display);
       font-size: 1.6rem;
       font-weight: 600;
@@ -1528,7 +1534,7 @@
       border: 1px solid rgba(196,85,42,0.1);
     }
 
-    .kontakt-block-oez h3 {
+    .kontakt-block-oez :is(h2, h3) {
       font-family: var(--ff-display);
       font-size: 1.6rem;
       font-weight: 600;
@@ -1554,7 +1560,7 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--amber);
+      color: var(--amber-dk);
     }
 
     .oez-row {
@@ -1643,7 +1649,7 @@
 
     .reservierung-sub {
       font-size: 0.78rem;
-      color: rgba(250,246,240,0.45);
+      color: rgba(250,246,240,0.65);
       letter-spacing: 0.08em;
       margin-top: -1rem;
     }
@@ -1734,7 +1740,7 @@
     .legal-block {
       margin-bottom: 2.5rem;
     }
-    .legal-block h3 {
+    .legal-block h2 {
       font-family: var(--ff-display);
       font-size: 1.6rem;
       font-weight: 600;
@@ -1743,6 +1749,8 @@
       padding-bottom: 0.6rem;
       border-bottom: 1px solid rgba(196,85,42,0.15);
     }
+    /* Links im Fließtext unterstreichen (Barrierefreiheit: nicht nur über Farbe erkennbar) */
+    .legal-block p a { text-decoration: underline; text-underline-offset: 2px; }
     .legal-block p, .legal-block address {
       font-size: 0.97rem;
       color: var(--text-mid);
@@ -1789,26 +1797,26 @@
       border: 1px solid rgba(196,85,42,0.1);
       margin-bottom: 1.5rem;
     }
-    .legal-sidebar-card h4 {
+    .legal-sidebar-card h2 {
       font-family: var(--ff-display);
       font-size: 1.3rem;
       font-weight: 600;
-      color: var(--terra);
+      color: var(--terra-dk);
       margin-bottom: 0.3rem;
     }
     .legal-sidebar-card .sidebar-address {
       font-size: 0.85rem;
-      color: var(--text-lt);
+      color: var(--text-mid);
       line-height: 1.6;
       margin-bottom: 1.5rem;
     }
-    .legal-sidebar-card h5 {
+    .legal-sidebar-card h3 {
       font-family: var(--ff-body);
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--amber);
+      color: var(--amber-dk);
       margin-bottom: 0.85rem;
     }
     .legal-oez-table { width: 100%; border-collapse: collapse; }
@@ -2000,9 +2008,16 @@
       .banner-strip { gap: 1rem; }
     }
 
-    /* ─── PAGE ROUTING ─────────────────────────────────────── */
-    .page { display: none; }
-    #page-home { display: block; }
+    /* ─── SEITEN ───────────────────────────────────────────── */
+    /* Jede Seite ist eine eigene HTML-Datei (tools/build-pages.js),
+       deshalb steht pro Datei genau ein .page-Block im DOM. */
+    .page { display: block; }
+
+    /* Eigene Kontaktseite: Abstand unter der fixierten Navigation */
+    #page-kontakt #kontakt { padding-top: calc(var(--section-py) + 5rem); }
+
+    /* Sprungziel "Tisch reservieren" nicht unter der Navigation verstecken */
+    #reservierung { scroll-margin-top: 100px; }
 
     /* catering top padding handled in .catering-page-header */
 
@@ -2282,7 +2297,7 @@
       display: flex;
       align-items: center;
       gap: 0.55rem;
-      height: 22px;
+      height: 24px;
       text-decoration: none;
       pointer-events: all;
       cursor: pointer;

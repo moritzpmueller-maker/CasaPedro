@@ -1,2 +1,9 @@
 .DS_Store
 Thumbs.db
+
+# Werden beim Deploy von tools/build-pages.js erzeugt, nicht committen
+/speisekarte/
+/catering/
+/kontakt/
+/impressum/
+/datenschutz/
