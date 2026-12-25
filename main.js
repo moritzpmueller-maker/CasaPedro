@@ -159,10 +159,20 @@
           linkEl.style.display = 'none';
         }
       }
-      // Offset page so fixed banner doesn't cover content
-      requestAnimationFrame(function() {
+      // Banner direkt unter die Nav setzen (Nav-Höhe variiert je Breakpoint)
+      // und Seite nach unten schieben, damit nichts verdeckt wird
+      function placeBanner() {
+        var nav = document.querySelector('nav');
+        if (nav) el.style.top = nav.offsetHeight + 'px';
         if (home) home.style.paddingTop = el.offsetHeight + 'px';
-      });
+      }
+      requestAnimationFrame(placeBanner);
+      if (!el._resizeBound) {
+        window.addEventListener('resize', function() {
+          if (el.style.display !== 'none') placeBanner();
+        });
+        el._resizeBound = true;
+      }
     }
 
     // ── Speisekarte ────────────────────────────────────────────────────────

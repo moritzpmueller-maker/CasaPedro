@@ -2383,6 +2383,11 @@
       font-size: 0.95rem;
       font-weight: 400;
       margin: 0;
+      text-wrap: balance;
+    }
+    @media (max-width: 600px) {
+      #event-banner { padding: 0.7rem 1.1rem; gap: 0.5rem; }
+      #event-banner-text { font-size: 0.85rem; line-height: 1.45; }
     }
     .event-banner-link {
       font-family: var(--ff-body);
