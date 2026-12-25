@@ -23,8 +23,8 @@
     ]
   },
   "event_banner": {
-    "aktiv": false,
-    "text": "Beispiel 2",
+    "aktiv": true,
+    "text": "Feliz Navidad! Vom 28.12. bis einschließlich 18.01. machen wir Urlaub. Wir wünschen euch gesegnete Tage und einen gesunden Start in 2027.",
     "link_url": "",
     "link_text": ""
   },
